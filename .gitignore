@@ -6,3 +6,6 @@ __pycache__/
 staticfiles/
 test-results/
 .pytest_cache/
+
+passwords.csv
+neon.env.txt
