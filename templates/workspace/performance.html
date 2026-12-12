@@ -1,0 +1,44 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}Performance · TIG CRM{% endblock %}
+{% block crumb %}Performance{% endblock %}
+{% block content %}
+<section class="pf-hero" id="pf-hero">
+  <div class="pf-id"><span class="pf-avatar" id="pf-avatar" aria-hidden="true">?</span>
+    <div><p class="eyebrow" id="pf-eyebrow">Performance</p><h1 id="pf-title">Targets and results</h1><p class="muted" id="pf-sub"></p>
+      <div class="head-actions" id="pf-actions"></div></div></div>
+  <div class="pf-ringwrap"><div class="pf-ring" role="img" aria-label="Overall attainment" id="pf-ring">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs>
+      <circle class="track" cx="60" cy="60" r="52" pathLength="100"/><circle class="val" id="pf-ring-val" cx="60" cy="60" r="52" pathLength="100"/></svg>
+    <div class="num"><span id="pf-ring-num">0%</span><small>Overall</small></div></div></div>
+  <div class="pf-stats" id="pf-stats"></div>
+</section>
+<p class="error" id="pf-error" role="alert" hidden></p>
+<div class="pf-bar">
+  <div class="seg" role="tablist" aria-label="Period" id="pf-period">
+    <button type="button" class="tab" data-p="month">Month</button><button type="button" class="tab" data-p="quarter">Quarter</button><button type="button" class="tab" data-p="year">Year</button>
+  </div>
+  <div class="pf-nav"><button type="button" class="btn" id="pf-prev" aria-label="Previous period">&larr;</button><strong id="pf-label"></strong><button type="button" class="btn" id="pf-next" aria-label="Next period">&rarr;</button><button type="button" class="btn" id="pf-today">Today</button></div>
+  <div class="pf-elapsed" title="How much of the period has passed"><span class="muted" id="pf-elapsed-text"></span><div class="progress"><span id="pf-elapsed"></span></div></div>
+</div>
+<div id="pf-empty" class="card" hidden><h2>No targets for this period yet</h2><p class="muted" id="pf-empty-text">Targets are set by your manager.</p><a class="btn primary" id="pf-empty-link" href="/workspace/targets" hidden>Set targets</a></div>
+<section class="pf-cards" id="pf-cards" aria-live="polite"></section>
+<div class="dash-grid" id="pf-main">
+  <section class="card" id="pf-trend-card" hidden>
+    <div class="card-head"><h2>Trend</h2><select id="pf-trend-metric" aria-label="Metric for the trend chart"></select></div>
+    <div id="pf-trend" class="chart" role="img" aria-label="Monthly results against target"></div>
+    <span class="legend"><i class="sw ok"></i>Result <i class="sw tgt"></i>Target</span>
+  </section>
+  <section class="card" id="pf-pipe-card" hidden><h2>Open pipeline</h2><div id="pf-pipe"></div></section>
+  <section class="card" id="pf-soon-card" hidden><h2>Closing soonest</h2><div id="pf-soon"></div></section>
+  <section class="card" id="pf-leads-card" hidden><h2>Leads created this period</h2><div id="pf-leads"></div></section>
+  <section class="card" id="pf-camp-card" hidden><h2>Planned and active campaigns</h2><div id="pf-camp"></div></section>
+  <section class="card" id="pf-act-card" hidden><h2>Activity</h2><div id="pf-act"></div></section>
+  <section class="card" id="pf-log-card" hidden><h2>Logistics</h2><div id="pf-log"></div></section>
+</div>
+<section class="card" id="pf-team-card" hidden>
+  <div class="card-head"><h2 id="pf-team-title">Team</h2><span class="muted">Select a name to open that person's dashboard.</span></div>
+  <div class="table-wrap"><table class="grid-table pf-team" id="pf-team"><thead></thead><tbody></tbody></table></div>
+</section>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/performance.js' %}"></script>{% endblock %}

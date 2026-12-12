@@ -1,0 +1,18 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}Dashboards · TIG CRM{% endblock %}
+{% block crumb %}Dashboards{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Analytics</p><h1>Dashboards</h1><p class="muted">Pin your saved reports side by side.</p></div>
+  <div class="head-actions"><a class="btn" href="/workspace/reports">Build a report</a></div></div>
+<p class="error" id="dash-error" role="alert" hidden></p>
+<div class="row"><select id="dash-select" aria-label="Dashboard"></select><button class="btn small" id="dash-new" type="button">New dashboard</button><button class="btn small" id="dash-edit" type="button">Edit</button><button class="btn small danger" id="dash-del" type="button">Delete</button></div>
+<form class="card auto-form" id="dash-form" hidden novalidate>
+  <h2 id="dash-form-title">Dashboard</h2>
+  <label>Name<input name="name" required maxlength="120"></label>
+  <fieldset class="pick"><legend>Reports to show</legend><div id="dash-reports"></div></fieldset>
+  <div class="row"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" id="dash-cancel">Cancel</button></div>
+</form>
+<div class="dash-grid" id="dash-widgets"></div>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/report_view.js' %}"></script><script src="{% static 'js/dashboards.js' %}"></script>{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}Targets · TIG CRM{% endblock %}
+{% block crumb %}Targets{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Performance</p><h1>Set targets</h1>
+  <p class="muted">One monthly number per person and measure. Quarter and year targets are added up from the months. Managers are measured on their whole team; leave a manager's cell empty to use the total of their reports.</p></div></div>
+<p class="error" id="tg-error" role="alert" hidden></p>
+<div class="card tg-controls">
+  <label>Month<input type="month" id="tg-month"></label>
+  <label>Apply a change to<select id="tg-span"><option value="1">This month only</option><option value="rest">The rest of this year</option><option value="3">Next 3 months</option><option value="12" selected>Next 12 months</option></select></label>
+  <p class="muted" id="tg-status" role="status">Type a number and press Tab or Enter to save. Clear the box to remove a target.</p>
+</div>
+<div class="table-wrap"><table class="grid-table tg-table" id="tg-table"><thead></thead><tbody></tbody></table></div>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/targets.js' %}"></script>{% endblock %}

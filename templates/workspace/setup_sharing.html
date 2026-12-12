@@ -1,0 +1,21 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}Sharing · TIG CRM{% endblock %}
+{% block crumb %}Setup · Sharing rules{% endblock %}
+{% block content %}
+<h1>Sharing</h1>
+<section class="card"><h2>Organisation-wide defaults</h2><p class="muted">Set per object in <a href="/workspace/setup/objects">Objects &amp; fields</a>.</p><ul id="defaults" class="plain"></ul></section>
+<section class="card"><h2>Sharing rules</h2><p class="muted">Automatically give a role access to records that match a condition.</p>
+<form id="rule-form" class="grid" novalidate>
+  <label>Rule name<input name="name" required></label>
+  <label>Object<select name="object" id="r-obj"></select></label>
+  <label>When field<select name="criteria_field" id="r-field"></select></label>
+  <label>is<select name="criteria_op"><option value="eq">equal to</option><option value="neq">not equal to</option></select></label>
+  <label>Value<input name="criteria_value" required></label>
+  <label>Share with role<select name="role_id" id="r-role"></select></label>
+  <label>Access<select name="access"><option value="read">Read</option><option value="edit">Read &amp; edit</option></select></label>
+  <button class="btn primary" type="submit">Add rule</button><p class="error" id="rule-error" role="alert" hidden></p>
+</form></section>
+<div id="rules"></div>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/grid.js' %}"></script><script src="{% static 'js/setup_sharing.js' %}"></script>{% endblock %}

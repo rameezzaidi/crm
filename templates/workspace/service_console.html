@@ -1,0 +1,13 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}Service console · TIG CRM{% endblock %}
+{% block crumb %}Service console{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Service</p><h1>Service console</h1><p class="muted">Open cases ordered by SLA deadline. Breached cases are on top.</p></div>
+  <div class="head-actions"><a class="btn" href="/workspace/o/knowledge_article">Knowledge base</a><a class="btn primary" href="/workspace/o/case/new">New case</a></div></div>
+<div class="kpis" id="kpis"></div>
+<div class="svc-bars" id="bars"></div>
+<p class="error" id="svc-error" role="alert" hidden></p>
+<div id="queue"></div>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/grid.js' %}"></script><script src="{% static 'js/service.js' %}"></script>{% endblock %}

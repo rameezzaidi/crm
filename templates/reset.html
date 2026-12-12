@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Set password · TIG CRM{% endblock %}
+{% block body %}
+<main class="auth"><section class="card">
+  <h1>Set a new password</h1>
+  <form id="reset-form" novalidate data-token="{{ token }}">
+    <label>New password<input name="password" type="password" autocomplete="new-password" required></label>
+    <p class="muted">At least 12 characters with upper-case, lower-case and a digit.</p>
+    <p class="error" id="reset-error" role="alert" hidden></p>
+    <p class="ok" id="reset-ok" role="status" hidden>Password saved. <a href="/login">Sign in</a></p>
+    <button class="btn primary" type="submit">Save password</button>
+  </form>
+</section></main>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/reset.js' %}"></script>{% endblock %}

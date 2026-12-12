@@ -1,0 +1,37 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}Data tools · TIG CRM{% endblock %}
+{% block crumb %}Data tools{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Data</p><h1>Import &amp; duplicates</h1><p class="muted">Bring records in from a spreadsheet (CSV) and clean up duplicates. Export is the CSV button on every list.</p></div></div>
+<nav class="tabs" role="tablist" aria-label="Data tools">
+  <button type="button" class="tab on" data-tab="import">Import CSV</button>
+  <button type="button" class="tab" data-tab="dupes">Duplicates</button>
+</nav>
+<p class="error" id="data-error" role="alert" hidden></p>
+
+<section data-pane="import">
+  <div class="card">
+    <h2>1. Choose the object and the file</h2>
+    <div class="grid"><label>Import into<select id="imp-object"></select></label><label>CSV file<input type="file" id="imp-file" accept=".csv,text/csv,text/plain"></label></div>
+    <p class="muted">First row = column names. Up to 2,000 rows. In Excel: Save As → CSV. Lookup columns (like Account) may hold the related record's name.</p>
+    <details><summary>…or paste the CSV text</summary><textarea id="imp-text" rows="6" aria-label="CSV text"></textarea></details>
+    <button class="btn primary" type="button" id="imp-read">Read file</button>
+  </div>
+  <div class="card" id="imp-map" hidden>
+    <h2>2. Match the columns</h2><p class="muted" id="imp-info"></p>
+    <div id="imp-rows" class="map-rows"></div>
+    <div class="grid"><label>If a record already exists<select id="imp-dedupe"><option value="create">Create anyway</option><option value="skip">Skip it</option><option value="update">Update the existing record</option></select></label>
+      <label id="imp-key-wrap" hidden>…recognised by<select id="imp-key"></select></label></div>
+    <div class="row"><button class="btn" type="button" id="imp-check">Check (nothing is saved)</button><button class="btn primary" type="button" id="imp-go" disabled>Import now</button></div>
+    <div id="imp-result"></div>
+  </div>
+</section>
+
+<section data-pane="dupes" hidden>
+  <div class="row"><label>Find duplicates in <select id="dup-object"><option value="account">Accounts</option><option value="contact">Contacts</option><option value="lead">Leads</option></select></label><button class="btn" id="dup-go" type="button">Search</button></div>
+  <p class="muted">Accounts are matched on a cleaned-up name (so “Khan Coffee Ltd.” = “khan coffee”); contacts and leads on email, or name + phone. Merging keeps the record you pick, fills its empty fields from the others and moves everything linked to the others onto it.</p>
+  <div id="dup-out"></div>
+</section>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/data.js' %}"></script>{% endblock %}

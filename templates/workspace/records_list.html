@@ -1,0 +1,13 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}{{ obj.plural_label }} · TIG CRM{% endblock %}
+{% block crumb %}{{ obj.plural_label }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><p class="eyebrow muted">Records</p><h1>{{ obj.plural_label }}</h1><p class="muted" id="count">Loading…</p></div>
+  <div class="head-actions">{% if obj.permissions.create %}<a class="btn primary" href="/workspace/o/{{ api_name }}/new">New {{ obj.label|lower }}</a>{% endif %}</div>
+</div>
+<div id="grid"></div>
+<main hidden id="ctx" data-api="{{ api_name }}"></main>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/crm.js' %}"></script><script src="{% static 'js/grid.js' %}"></script><script src="{% static 'js/list.js' %}"></script>{% endblock %}

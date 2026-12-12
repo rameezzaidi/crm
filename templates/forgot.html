@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Forgot password · TIG CRM{% endblock %}
+{% block body %}
+<main class="auth"><section class="card">
+  <h1>Reset password</h1>
+  <form id="forgot-form" novalidate>
+    <label>Company ID<input name="tenant" required value="tig"></label>
+    <label>Email<input name="email" type="email" required></label>
+    <p class="error" id="forgot-error" role="alert" hidden></p>
+    <p class="ok" id="forgot-ok" role="status" hidden></p>
+    <button class="btn primary" type="submit">Send reset link</button>
+    <p><a href="/login">Back to sign in</a></p>
+  </form>
+</section></main>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/forgot.js' %}"></script>{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}{{ obj.label }} · TIG CRM{% endblock %}
+{% block crumb %}<a href="/workspace/o/{{ api_name }}">{{ obj.plural_label }}</a>{% endblock %}
+{% block content %}
+<div id="rec" data-api="{{ api_name }}" data-id="{{ record_id }}" data-mode="{{ mode }}">
+  <div class="page-head">
+    <div><p class="eyebrow muted">{{ obj.label }}</p><h1 id="title">{% if mode == 'new' %}New {{ obj.label|lower }}{% else %}Loading…{% endif %}</h1><p class="muted" id="subtitle"></p></div>
+    <div class="head-actions" id="actions"></div>
+  </div>
+  <form id="form" novalidate><div id="sections"></div>
+    <p class="error" id="form-error" role="alert" hidden></p>
+    <div class="form-actions" id="form-actions" hidden><button class="btn primary" type="submit">Save</button><button class="btn" type="button" id="cancel">Cancel</button></div>
+  </form>
+  <div id="approvals" hidden></div>
+  <div class="extras" id="extras"></div>
+  <div id="panels"></div>
+  <section class="card" id="side" hidden>
+    <h2>Ownership &amp; sharing</h2>
+    <p class="muted">Owner: <strong id="owner"></strong></p>
+    <div class="row" id="owner-edit" hidden><select id="owner-select" aria-label="New owner"></select><button class="btn small" id="owner-save" type="button">Change owner</button></div>
+    <h3>Shared with</h3><ul id="shares" class="plain"></ul>
+    <div class="row" id="share-form" hidden>
+      <select id="share-target" aria-label="Share with"></select>
+      <select id="share-access" aria-label="Access"><option value="read">Read</option><option value="edit">Read &amp; edit</option></select>
+      <button class="btn small" id="share-add" type="button">Share</button>
+    </div>
+    <p class="error" id="side-error" role="alert" hidden></p>
+  </section>
+</div>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/crm.js' %}"></script><script src="{% static 'js/record_panels.js' %}"></script><script src="{% static 'js/record.js' %}"></script>{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}Approvals · TIG CRM{% endblock %}
+{% block crumb %}Approvals{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Workflow</p><h1>Approvals</h1><p class="muted">Decisions waiting for you, and requests you have submitted.</p></div></div>
+<nav class="tabs" role="tablist" aria-label="Approval views">
+  <button type="button" class="tab on" data-scope="mine">Waiting for my decision</button>
+  <button type="button" class="tab" data-scope="submitted">Submitted by me</button>
+  {% if ctx.permissions.manage_setup %}<button type="button" class="tab" data-scope="all">All requests</button>{% endif %}
+</nav>
+<p class="error" id="appr-error" role="alert" hidden></p>
+<div id="appr"></div>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/grid.js' %}"></script><script src="{% static 'js/approvals.js' %}"></script>{% endblock %}

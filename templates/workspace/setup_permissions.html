@@ -1,0 +1,14 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}Permissions · TIG CRM{% endblock %}
+{% block crumb %}Setup · Permissions{% endblock %}
+{% block content %}
+<h1>Profile permissions</h1><p class="muted">Choose what each profile can do with every object, and which fields it can see or change. Changes save instantly.</p>
+<label class="narrow">Profile<select id="profile"></select></label>
+<label class="check"><input type="checkbox" id="require-mfa"> <span>Require two-step sign-in for everyone on this profile <span class="muted">(optional, off by default)</span></span></label>
+<p class="muted" id="admin-note" hidden>System Administrators always have full access to everything.</p>
+<div id="matrix"></div>
+<section class="card" id="fields-card" hidden><h2 id="fields-title">Field security</h2><div id="fields"></div></section>
+<p class="error" id="perm-error" role="alert" hidden></p>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/grid.js' %}"></script><script src="{% static 'js/setup_permissions.js' %}"></script>{% endblock %}

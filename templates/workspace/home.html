@@ -1,0 +1,47 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}Dashboard · TIG CRM{% endblock %}
+{% block crumb %}Dashboard{% endblock %}
+{% block content %}
+<section class="hero-card">
+  <div>
+    <p class="eyebrow" id="today">Today</p>
+    <h1>Welcome back, {{ ctx.full_name }}</h1>
+    <p class="muted">Here is what is happening in your {{ tenant.name }} workspace.</p>
+  </div>
+  <div class="hero-actions">
+    {% if ctx.permissions.manage_users %}<a class="btn primary" href="/workspace/setup/users">Invite a user</a>{% endif %}
+    <a class="btn" href="/workspace/security">Security settings</a>
+  </div>
+</section>
+
+<section class="kpis" id="kpis" aria-live="polite">
+  <article class="kpi" data-kpi="users"><span class="kpi-icon"><svg class="i"><use href="#i-users"/></svg></span><div><p>Active users</p><strong class="num">–</strong><small></small></div></article>
+  <article class="kpi" data-kpi="live"><span class="kpi-icon green"><svg class="i"><use href="#i-bolt"/></svg></span><div><p>Live sessions</p><strong class="num">–</strong><small>signed in right now</small></div></article>
+  <article class="kpi" data-kpi="mfa"><span class="kpi-icon violet"><svg class="i"><use href="#i-shield"/></svg></span><div><p>Two-step adoption</p><strong class="num">–</strong><small>of active users</small></div></article>
+  <article class="kpi" data-kpi="failed"><span class="kpi-icon amber"><svg class="i"><use href="#i-alert"/></svg></span><div><p>Failed sign-ins</p><strong class="num">–</strong><small>last 7 days</small></div></article>
+</section>
+
+<div class="cols">
+  <section class="card" id="chart-card">
+    <div class="card-head"><h2>Sign-ins · last 7 days</h2>
+      <span class="legend"><i class="sw ok"></i>Successful <i class="sw bad"></i>Failed</span></div>
+    <div id="chart" class="chart" role="img" aria-label="Bar chart of sign-ins per day"></div>
+  </section>
+  <section class="card" id="activity-card">
+    <div class="card-head"><h2>Recent activity</h2>{% if ctx.permissions.view_audit %}<a href="/workspace/setup/audit">View all</a>{% endif %}</div>
+    <ul class="timeline" id="activity"><li class="muted">Loading…</li></ul>
+  </section>
+</div>
+
+<section class="card">
+  <div class="card-head"><h2>Platform roadmap</h2><span class="muted">Phase 1 of 10 complete</span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <ol class="roadmap">
+  {% for n, name, desc, done in roadmap %}
+    <li class="{% if done %}done{% endif %}"><span class="step">{% if done %}✓{% else %}{{ n }}{% endif %}</span><div><strong>{{ name }}</strong><br><span class="muted">{{ desc }}</span></div></li>
+  {% endfor %}
+  </ol>
+</section>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/dashboard.js' %}"></script>{% endblock %}

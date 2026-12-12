@@ -1,0 +1,18 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}Logistics · TIG CRM{% endblock %}
+{% block crumb %}Logistics{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">TIG industry pack</p><h1>Logistics console</h1><p class="muted">Shipments, delays, customs holds and licence expiries at a glance.</p></div>
+  <div class="head-actions"><a class="btn" href="/workspace/o/freight_quote/new">New freight quote</a><a class="btn primary" href="/workspace/o/shipment/new">New shipment</a></div></div>
+<p class="error" id="lg-error" role="alert" hidden></p>
+<div class="kpis" id="lg-kpis"></div>
+<div class="dash-grid">
+  <section class="card"><h2>Shipments by status</h2><div id="lg-status"></div></section>
+  <section class="card"><h2>Running late</h2><div id="lg-late"></div></section>
+  <section class="card"><h2>Licences expiring (60 days)</h2><div id="lg-lic"></div></section>
+</div>
+<nav class="tabs" aria-label="Logistics lists"><a class="tab" href="/workspace/o/shipment">Shipments</a><a class="tab" href="/workspace/o/freight_quote">Freight quotes</a><a class="tab" href="/workspace/o/customs_entry">Customs entries</a><a class="tab" href="/workspace/o/licence">Licences</a></nav>
+<p class="muted">Customers can track a shipment without signing in at <code id="lg-track"></code> using the shipment number and tracking code shown on the shipment.</p>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/logistics.js' %}"></script>{% endblock %}

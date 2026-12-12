@@ -1,0 +1,57 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}Automation · TIG CRM{% endblock %}
+{% block crumb %}Automation{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Setup</p><h1>Automation</h1><p class="muted">Validation rules stop bad data, flows act automatically after a save, approvals need a manager's yes. Every rule can be switched off at any time.</p></div></div>
+<nav class="tabs" role="tablist" aria-label="Automation sections">
+  <button type="button" class="tab on" role="tab" data-tab="validation">Validation rules</button>
+  <button type="button" class="tab" role="tab" data-tab="flow">Flows</button>
+  <button type="button" class="tab" role="tab" data-tab="approval">Approval processes</button>
+  <button type="button" class="tab" role="tab" data-tab="log">Run log</button>
+</nav>
+<p class="error" id="auto-error" role="alert" hidden></p>
+
+<section data-pane="validation">
+  <form class="card auto-form" id="val-form" novalidate>
+    <h2>New validation rule</h2>
+    <p class="muted">The save is blocked with your message when <strong>all</strong> conditions are true.</p>
+    <div class="grid"><label>Object<select name="object" class="obj-select"></select></label><label>Rule name<input name="name" required></label></div>
+    <div class="cond-box"></div>
+    <div class="grid"><label>Message shown to the user<input name="error_message" required maxlength="300"></label><label>Show message next to field (optional)<select name="error_field"></select></label></div>
+    <button class="btn primary" type="submit">Save rule</button>
+  </form>
+  <div id="val-grid"></div>
+</section>
+
+<section data-pane="flow" hidden>
+  <form class="card auto-form" id="flow-form" novalidate>
+    <h2>New flow</h2>
+    <p class="muted">When a record is saved and <strong>all</strong> conditions are true, the actions run in order. A failing flow never blocks the save.</p>
+    <div class="grid"><label>Object<select name="object" class="obj-select"></select></label><label>Flow name<input name="name" required></label>
+      <label>Runs when<select name="trigger"><option value="create_update">A record is created or edited</option><option value="create">A record is created</option><option value="update">A record is edited</option></select></label></div>
+    <div class="cond-box"></div>
+    <h3>Actions</h3><div class="act-box"></div><button class="btn small" type="button" id="add-action">Add action</button>
+    <div><button class="btn primary" type="submit">Save flow</button></div>
+  </form>
+  <div id="flow-grid"></div>
+</section>
+
+<section data-pane="approval" hidden>
+  <form class="card auto-form" id="appr-form" novalidate>
+    <h2>New approval process</h2>
+    <p class="muted">Users submit a record from its page. The approver decides in <a href="/workspace/approvals">Approvals</a>; on approve/reject the listed fields are updated.</p>
+    <div class="grid"><label>Object<select name="object" class="obj-select"></select></label><label>Process name<input name="name" required></label>
+      <label>Approver<select name="approver_id" class="user-select"></select></label></div>
+    <h3>Entry criteria <span class="muted">(optional, all must be true)</span></h3><div class="cond-box"></div>
+    <div class="grid"><label>If approved, set (one <code>field=value</code> per line)<textarea name="on_approve" rows="3" placeholder="status=Approved"></textarea></label>
+      <label>If rejected, set (one <code>field=value</code> per line)<textarea name="on_reject" rows="3" placeholder="status=Draft"></textarea></label></div>
+    <label class="check"><input type="checkbox" name="lock_record" checked><span>Lock the record while it waits for a decision</span></label>
+    <button class="btn primary" type="submit">Save process</button>
+  </form>
+  <div id="appr-grid"></div>
+</section>
+
+<section data-pane="log" hidden><div id="log-grid"></div></section>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/grid.js' %}"></script><script src="{% static 'js/setup_automation.js' %}"></script>{% endblock %}

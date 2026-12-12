@@ -1,0 +1,29 @@
+{% extends "workspace/shell.html" %}
+{% block title %}Security · TIG CRM{% endblock %}
+{% block content %}
+<h1>Security</h1>
+{% if ctx.mfa_enrolment_required %}<p class="error">Your administrator requires two-step sign-in for your profile. Set it up below to continue.</p>{% else %}<p class="muted">Two-step sign-in is optional but recommended: it protects your account even if your password leaks.</p>{% endif %}
+<section class="card"><h2>Two-step sign-in</h2>
+  <p id="mfa-status" class="muted">Loading…</p>
+  <div id="mfa-setup" hidden>
+    <img id="mfa-qr" alt="QR code for your authenticator app" width="200" height="200">
+    <p class="muted">Or enter this key manually: <code id="mfa-secret"></code></p>
+    <form id="mfa-confirm" novalidate>
+      <label>6-digit code<input name="code" inputmode="numeric" maxlength="8" required></label>
+      <button class="btn primary" type="submit">Turn on</button>
+    </form>
+  </div>
+  <button class="btn" id="mfa-start" type="button" hidden>Set up two-step sign-in</button>
+  <p class="error" id="mfa-error" role="alert" hidden></p>
+</section>
+<section class="card"><h2>Change password</h2>
+  <form id="pw-form" novalidate>
+    <label>Current password<input name="current" type="password" autocomplete="current-password" required></label>
+    <label>New password<input name="new" type="password" autocomplete="new-password" required></label>
+    <p class="error" id="pw-error" role="alert" hidden></p><p class="ok" id="pw-ok" role="status" hidden>Password changed.</p>
+    <button class="btn primary" type="submit">Change password</button>
+  </form>
+</section>
+<section class="card"><h2>Active sessions</h2><ul id="sessions"></ul></section>
+{% endblock %}
+{% block page_js %}{% load static %}<script src="{% static 'js/security.js' %}"></script>{% endblock %}

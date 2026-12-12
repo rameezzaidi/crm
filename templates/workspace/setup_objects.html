@@ -1,0 +1,17 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}Objects · TIG CRM{% endblock %}
+{% block crumb %}Setup · Objects &amp; fields{% endblock %}
+{% block content %}
+<h1>Objects &amp; fields</h1><p class="muted">Standard objects come with the CRM. Create your own for anything else you need to track.</p>
+<form id="obj-form" class="card grid" novalidate>
+  <label>Label<input name="label" required placeholder="Shipment"></label>
+  <label>Plural label<input name="plural_label" required placeholder="Shipments"></label>
+  <label>API name<input name="api_name" required placeholder="shipment" autocapitalize="none"></label>
+  <label>Default sharing<select name="sharing_model"><option value="private">Private</option><option value="public_read">Public read only</option><option value="public_rw">Public read/write</option></select></label>
+  <button class="btn primary" type="submit">Create object</button>
+  <p class="error" id="obj-error" role="alert" hidden></p>
+</form>
+<div id="objs"></div>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/grid.js' %}"></script><script src="{% static 'js/setup_objects.js' %}"></script>{% endblock %}

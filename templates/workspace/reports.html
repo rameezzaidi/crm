@@ -1,0 +1,23 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}Reports · TIG CRM{% endblock %}
+{% block crumb %}Reports{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Analytics</p><h1>Reports</h1><p class="muted">Ask a question about your data: filter, group, count or add up. You only ever see records you are allowed to see.</p></div>
+  <div class="head-actions"><a class="btn" href="/workspace/dashboards">Dashboards</a></div></div>
+<p class="error" id="rep-error" role="alert" hidden></p>
+<form class="card auto-form" id="rep-form" novalidate>
+  <h2>New report</h2>
+  <div class="grid"><label>Object<select name="object" id="rep-object"></select></label><label>Report name<input name="name" required maxlength="120"></label>
+    <label>Show as<select name="chart"><option value="table">Table</option><option value="bar">Bar chart (needs grouping)</option><option value="metric">Single number</option></select></label></div>
+  <div class="cond-box"></div>
+  <div class="grid"><label>Group by<select name="group_by" id="rep-group"></select></label>
+    <label>Calculate<select name="agg_op"><option value="count">Number of records</option><option value="sum">Total of…</option><option value="avg">Average of…</option><option value="max">Highest…</option><option value="min">Lowest…</option></select></label>
+    <label>…of field<select name="agg_field" id="rep-aggfield"></select></label>
+    <label>Table columns (hold Ctrl for several)<select name="columns" id="rep-cols" multiple size="4"></select></label></div>
+  <div><button class="btn primary" type="submit">Save and run</button></div>
+</form>
+<div id="rep-list"></div>
+<section class="card" id="rep-out" hidden><div class="card-head"><h2 id="rep-title"></h2><span><button class="btn small" id="rep-csv" type="button">Export CSV</button> <button class="btn small danger" id="rep-del" type="button">Delete report</button></span></div><div id="rep-result"></div></section>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/grid.js' %}"></script><script src="{% static 'js/report_view.js' %}"></script><script src="{% static 'js/reports.js' %}"></script>{% endblock %}

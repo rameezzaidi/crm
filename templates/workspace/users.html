@@ -1,0 +1,14 @@
+{% extends "workspace/shell.html" %}
+{% block title %}Users · TIG CRM{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow muted">Setup</p><h1>Users</h1><p class="muted">Invite people and control who can sign in.</p></div></div>
+<form id="user-form" class="card grid" novalidate>
+  <label>Full name<input name="full_name" required></label>
+  <label>Email<input name="email" type="email" required></label>
+  <label>Profile<select name="profile_id" id="profile-select"></select></label>
+  <button class="btn primary" type="submit">Invite user</button>
+  <p class="error" id="user-error" role="alert" hidden></p>
+</form>
+<div id="grid"></div>
+{% endblock %}
+{% block page_js %}{% load static %}<script src="{% static 'js/grid.js' %}"></script><script src="{% static 'js/users.js' %}"></script>{% endblock %}

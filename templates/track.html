@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Track your shipment{% endblock %}
+{% block body %}
+<main class="track-wrap" id="track-root" data-slug="{{ slug }}">
+  <section class="card track-card">
+    <p class="eyebrow">Shipment tracking</p>
+    <h1>Where is my shipment?</h1>
+    <form id="track-form" class="auto-form" novalidate>
+      <label>Shipment number<input name="number" placeholder="S-000001" autocomplete="off" required></label>
+      <label>Tracking code<input name="code" placeholder="8 characters from your booking confirmation" autocomplete="off" required></label>
+      <button class="btn primary" type="submit">Track</button>
+    </form>
+    <p class="error" id="track-error" role="alert" hidden></p>
+    <div id="track-result"></div>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/track.js' %}"></script>{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+{% block head %}<link rel="stylesheet" href="/workspace/brand.css">{% endblock %}
+{% block body %}
+{% include "icons.html" %}
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <a class="brand-block" href="/workspace/performance" title="{{ tenant.name }}">
+      <span class="logo-mark">{{ tenant.name|slice:":1" }}</span>
+      <span class="brand-text"><strong>{{ tenant.name }}</strong><small>CRM Suite</small></span>
+    </a>
+    <nav aria-label="Main" id="nav">
+      {% for g in nav_groups %}
+      <section class="nav-group{% if g.open %} open{% endif %}" data-group="{{ g.label }}">
+        <button type="button" class="nav-head" aria-expanded="{% if g.open %}true{% else %}false{% endif %}">
+          <svg class="i"><use href="#{{ g.icon }}"/></svg><span>{{ g.label }}</span><svg class="i chev"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="nav-items">
+          {% for it in g.items %}<a href="{{ it.href }}" data-title="{{ it.label }}" {% if active == it.key %}aria-current="page"{% endif %}><span class="dot-i"></span><span>{{ it.label }}</span></a>{% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+    </nav>
+    <div class="side-foot">
+      <a class="side-link" href="/workspace/security" {% if active == 'security' %}aria-current="page"{% endif %}><svg class="i"><use href="#i-shield"/></svg><span>Account security</span></a>
+      <span class="ver">TIG CRM · v11</span>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu"><svg class="i"><use href="#i-menu"/></svg></button>
+      <button class="icon-btn collapse-btn" id="collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><svg class="i"><use href="#i-panel"/></svg></button>
+      <button class="search-box" id="search-open" type="button" aria-label="Search and jump to"><svg class="i"><use href="#i-search"/></svg><span>Search or jump to…</span><kbd>Ctrl K</kbd></button>
+      <span class="spacer"></span>
+      {% if create_menu %}
+      <div class="menu-wrap" id="new-wrap">
+        <button class="btn primary new-btn" id="new-btn" type="button" aria-haspopup="menu" aria-expanded="false"><svg class="i"><use href="#i-plus"/></svg><span>New</span></button>
+        <div class="dropdown" id="new-menu" role="menu" hidden>
+          {% for c in create_menu %}<a role="menuitem" href="{{ c.href }}"><svg class="i"><use href="#{{ c.icon }}"/></svg>{{ c.label }}</a>{% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light / dark theme" title="Theme"><svg class="i" id="theme-icon"><use href="#i-sun"/></svg></button>
+      <div class="menu-wrap" id="user-wrap">
+        <button class="user-chip" id="user-btn" type="button" aria-haspopup="menu" aria-expanded="false"><span class="avatar">{{ ctx.full_name|slice:":1"|upper }}</span>
+          <span class="who"><strong>{{ ctx.full_name }}</strong><small>{{ ctx.profile_name }}</small></span><svg class="i chev-d"><use href="#i-chevron"/></svg></button>
+        <div class="dropdown right" id="user-menu" role="menu" hidden>
+          <div class="dd-head"><strong>{{ ctx.full_name }}</strong><small>{{ ctx.email }}</small></div>
+          <a role="menuitem" href="/workspace/performance"><svg class="i"><use href="#i-bolt"/></svg>My performance</a>
+          <a role="menuitem" href="/workspace/security"><svg class="i"><use href="#i-shield"/></svg>Security and sign-in</a>
+          <button role="menuitem" type="button" id="logout"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
+        </div>
+      </div>
+    </header>
+    <main class="page">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+<div class="palette" id="palette" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search and jump to">
+    <div class="palette-in"><svg class="i"><use href="#i-search"/></svg><input id="palette-input" type="text" placeholder="Type a page, list or action…" autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div>
+    <div class="palette-list" id="palette-list" role="listbox"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/shell.js' %}"></script>{% block page_js %}{% endblock %}{% endblock %}

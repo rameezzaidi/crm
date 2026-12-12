@@ -1,0 +1,53 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}Integrations · TIG CRM{% endblock %}
+{% block crumb %}Integrations{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Setup</p><h1>Integrations</h1><p class="muted">Let other systems read and write CRM data, get told about changes, and send email into the CRM.</p></div></div>
+<nav class="tabs" role="tablist" aria-label="Integration sections">
+  <button type="button" class="tab on" data-tab="keys">API keys</button>
+  <button type="button" class="tab" data-tab="hooks">Webhooks</button>
+  <button type="button" class="tab" data-tab="mail">Email</button>
+</nav>
+<p class="error" id="int-error" role="alert" hidden></p>
+<div class="card secret-box" id="secret-box" hidden><h2 id="secret-title">Copy it now</h2><p class="muted">This is shown only once. Store it somewhere safe.</p><code id="secret-val" class="secret"></code></div>
+
+<section data-pane="keys">
+  <form class="card auto-form" id="key-form" novalidate>
+    <h2>New API key</h2><p class="muted">The key acts as the chosen user, so it can never do more than that user can. Use it as <code>Authorization: Bearer &lt;key&gt;</code> on <code>/api/public/v1/&lt;object&gt;/records</code>.</p>
+    <div class="grid"><label>Name<input name="name" required maxlength="120" placeholder="e.g. ERP sync"></label><label>Acts as<select name="user_id" id="key-user"></select></label>
+      <label>Access<select name="scope"><option value="read">Read only</option><option value="write">Read and write</option></select></label></div>
+    <button class="btn primary" type="submit">Create key</button>
+  </form>
+  <div id="key-grid"></div>
+</section>
+
+<section data-pane="hooks" hidden>
+  <form class="card auto-form" id="hook-form" novalidate>
+    <h2>New webhook</h2><p class="muted">We send a signed JSON POST to your https address. Check the <code>X-TIG-Signature</code> header (HMAC-SHA256 of the body with the secret). Failed calls are retried up to 5 times.</p>
+    <div class="grid"><label>Name<input name="name" required maxlength="120"></label><label>Address (https://…)<input name="url" type="url" required placeholder="https://example.com/crm-hook"></label>
+      <label>Only for object<select name="object" id="hook-object"></select></label></div>
+    <fieldset class="pick"><legend>Events</legend><label class="check"><input type="checkbox" name="ev" value="record.created" checked><span>Record created</span></label><label class="check"><input type="checkbox" name="ev" value="record.updated" checked><span>Record updated</span></label><label class="check"><input type="checkbox" name="ev" value="record.deleted"><span>Record deleted</span></label></fieldset>
+    <button class="btn primary" type="submit">Create webhook</button>
+  </form>
+  <div id="hook-grid"></div>
+  <div class="card-head"><h2>Recent deliveries</h2><button class="btn small" id="deliver-now" type="button">Deliver pending now</button></div>
+  <div id="del-grid"></div>
+</section>
+
+<section data-pane="mail" hidden>
+  <div class="card">
+    <h2>Outgoing email</h2>
+    <p class="muted">Mail written in the CRM (and password / flow mails) waits in the outbox. Set <code>EMAIL_HOST</code> and friends in <code>.env</code> and run <code>python manage.py runworker</code> (or <code>sendoutbox</code>) to send it. Without SMTP it simply stays queued.</p>
+  </div>
+  <div class="card">
+    <h2>Incoming email</h2>
+    <p class="muted">Two ways to get replies into the CRM. They attach to the matching contact or lead (by sender address) and to a case when the subject has its number (e.g. C-000012).</p>
+    <ol><li><strong>IMAP inbox:</strong> fill <code>IMAP_*</code> in <code>.env</code>; the worker reads new mail.</li>
+      <li><strong>Forwarding gateway:</strong> POST JSON <code>{"from","to","subject","body"}</code> (or <code>{"raw": "&lt;full RFC822 mail&gt;"}</code>) to the address below with header <code>X-Inbound-Token</code>.</li></ol>
+    <p>Address: <code id="mail-path"></code> <span class="muted" id="mail-state"></span></p>
+    <button class="btn" type="button" id="mail-token">Create a new token</button>
+  </div>
+</section>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/grid.js' %}"></script><script src="{% static 'js/setup_integrations.js' %}"></script>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "workspace/shell.html" %}
+{% block title %}Audit log · TIG CRM{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow muted">Setup</p><h1>Audit log</h1><p class="muted">Every sensitive action, newest first.</p></div></div>
+<div id="audit-grid"></div>
+<div class="page-head"><div><h2>Sign-in history</h2></div></div>
+<div id="history-grid"></div>
+{% endblock %}
+{% block page_js %}{% load static %}<script src="{% static 'js/grid.js' %}"></script><script src="{% static 'js/audit.js' %}"></script>{% endblock %}

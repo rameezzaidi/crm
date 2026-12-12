@@ -1,0 +1,32 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}{{ obj.label }} setup · TIG CRM{% endblock %}
+{% block crumb %}<a href="/workspace/setup/objects">Objects</a> / {{ obj.label }}{% endblock %}
+{% block content %}
+<div id="setup" data-api="{{ api_name }}">
+<h1>{{ obj.label }} <span class="badge">{% if obj.is_standard %}Standard{% else %}Custom{% endif %}</span></h1>
+<section class="card"><h2>Settings</h2>
+  <form id="set-form" class="grid" novalidate>
+    <label>Label<input name="label" required></label><label>Plural label<input name="plural_label" required></label>
+    <label>Default sharing<select name="sharing_model"><option value="private">Private</option><option value="public_read">Public read only</option><option value="public_rw">Public read/write</option></select></label>
+    <button class="btn primary" type="submit">Save</button><p class="ok" id="set-ok" hidden>Saved.</p><p class="error" id="set-error" role="alert" hidden></p>
+  </form>
+</section>
+<section class="card"><h2>Fields</h2>
+  <div id="fields"></div>
+  <h3>Add a field</h3>
+  <form id="field-form" class="grid" novalidate>
+    <label>Label<input name="label" required></label><label>API name<input name="api_name" required autocapitalize="none"></label>
+    <label>Type<select name="type" id="ftype"></select></label>
+    <label id="pick-wrap" hidden>Values (one per line)<textarea name="picklist" rows="3"></textarea></label>
+    <label id="look-wrap" hidden>Points to<select name="lookup_object" id="flook"></select></label>
+    <label class="check"><input type="checkbox" name="required"> Required</label><label class="check"><input type="checkbox" name="unique"> Unique</label>
+    <button class="btn primary" type="submit">Add field</button><p class="error" id="field-error" role="alert" hidden></p>
+  </form>
+</section>
+<section class="card"><h2>Page layout</h2><p class="muted">Sections and the order of fields on the record page.</p>
+  <div id="layout"></div><button class="btn small" id="add-section" type="button">Add section</button> <button class="btn primary" id="save-layout" type="button">Save layout</button> <span class="ok" id="layout-ok" hidden>Saved.</span><p class="error" id="layout-error" hidden></p>
+</section>
+</div>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/grid.js' %}"></script><script src="{% static 'js/setup_object.js' %}"></script>{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "workspace/shell.html" %}
+{% load static %}
+{% block title %}Roles · TIG CRM{% endblock %}
+{% block crumb %}Setup · Roles{% endblock %}
+{% block content %}
+<h1>Role hierarchy</h1><p class="muted">People higher in the hierarchy can see and edit the private records of everyone below them.</p>
+<div class="cols2">
+<section class="card"><h2>Roles</h2><ul id="tree" class="tree"></ul>
+  <form id="role-form" class="grid" novalidate>
+    <label>New role<input name="name" required placeholder="Sales Manager"></label>
+    <label>Reports to<select name="parent_id" id="parent-select"></select></label>
+    <button class="btn primary" type="submit">Add role</button><p class="error" id="role-error" role="alert" hidden></p>
+  </form></section>
+<section class="card"><h2>Assign users</h2><div id="users"></div><p class="error" id="assign-error" role="alert" hidden></p></section>
+</div>
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/grid.js' %}"></script><script src="{% static 'js/setup_roles.js' %}"></script>{% endblock %}
