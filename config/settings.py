@@ -25,6 +25,18 @@ TRUST_PROXY = os.getenv("TRUST_PROXY", "false").lower() == "true"
 ALLOWED_HOSTS = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",") if h.strip()]
 CSRF_TRUSTED_ORIGINS = [APP_URL]
 
+# Vercel: its own address is allowed automatically, so a fresh deploy never shows "DisallowedHost".
+ON_VERCEL = bool(os.getenv("VERCEL"))
+if ON_VERCEL:
+    for _h in (os.getenv("VERCEL_URL"), os.getenv("VERCEL_BRANCH_URL"), os.getenv("VERCEL_PROJECT_PRODUCTION_URL")):
+        if _h and _h not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(_h)
+            CSRF_TRUSTED_ORIGINS.append("https://" + _h)
+    if ".vercel.app" not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(".vercel.app")
+    CSRF_TRUSTED_ORIGINS.append("https://*.vercel.app")
+    TRUST_PROXY = True
+
 
 def _db(url: str, name_fallback: str = "tigcrm") -> dict:
     u = urlparse(url)
@@ -76,6 +88,7 @@ USE_I18N = True
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
+WHITENOISE_USE_FINDERS = ON_VERCEL  # serve /static straight from the source folder when no collectstatic ran
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
